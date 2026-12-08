@@ -3,18 +3,14 @@ public:
     bool isSubsequence(string s, string t) {
         int i=0;
         int j=0;
-        while(i<t.size() && j<s.size())
+        while(i<s.size() && j<t.size())
         {
-            if(s[j]==t[i])
+            if(s[i]==t[j])
             {
-                j++;
+                i++;
             }
-            i++;
+            j++;
         }
-        if(j==s.size())
-        {
-            return true;
-        }
-        return false;
+        return i==s.size();
     }
 };
