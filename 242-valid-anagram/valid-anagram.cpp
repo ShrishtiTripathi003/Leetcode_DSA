@@ -5,18 +5,15 @@ public:
         {
             return false;
         }
-        sort(s.begin(),s.end());
-        sort(t.begin(),t.end());
-        int i=0;
-        int j=0;
-        while(i<s.size())
+        int freq[26]={0};
+        for(int i=0;i<s.size();i++)
         {
-            if(s[i]==t[j])
-            {
-                i++;
-                j++;
-            }
-            else
+            freq[s[i]-'a']++;
+            freq[t[i]-'a']--;
+        }
+        for(int i:freq)
+        {
+            if(i)
             {
                 return false;
             }
