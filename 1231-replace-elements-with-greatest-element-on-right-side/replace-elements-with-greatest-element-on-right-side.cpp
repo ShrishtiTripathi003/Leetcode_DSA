@@ -1,22 +1,13 @@
 class Solution {
 public:
     vector<int> replaceElements(vector<int>& arr) {
-       
-        for(int i=0;i<arr.size();i++)
+        int maxi=-1;
+        for(int i=arr.size()-1;i>=0;i--)
         {
-            int maxi=INT_MIN;
-            for(int j=i+1;j<arr.size();j++)
-            {
-                maxi=max(maxi,arr[j]);
-            }
-            if(i==arr.size()-1)
-            {
-                arr[i]=-1;
-            }
-            else
-            {
-                arr[i]=maxi;
-            }
+            int curr=arr[i];
+            arr[i]=maxi;
+            maxi=max(maxi,curr);
+
         }
         return arr;
     }
