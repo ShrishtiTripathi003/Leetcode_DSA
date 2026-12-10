@@ -5,24 +5,29 @@ public:
         {
             return true;
         }
-        int left=0;
-        int right=s.size()-1;
-        while(left<right)
+        string k="";
+        int i=0;
+        while(i<s.size())
         {
-            while(left<right && !isalnum(s[left]))
+            if(isalnum(s[i]))
             {
-                left++;
+                k.push_back(tolower(s[i]));
             }
-            while(left<right && !isalnum(s[right]))
+            i++;
+        }
+        i=0;
+        int j=k.size()-1;
+        while(i<j)
+        {
+            if(k[i]==k[j])
             {
-                right--;
+                i++;
+                j--;
             }
-            if(tolower(s[left])!=tolower(s[right]))
+            else
             {
                 return false;
             }
-            left++;
-            right--;
         }
         return true;
     }
